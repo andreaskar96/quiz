@@ -64,6 +64,6 @@ el("button",i+1<Q.length?"Επόμενη ερώτηση":"Δες το αποτέ
 function end(){A.innerHTML="";record();const p=S[0]/Q.length;
 if(two){el("h1",S[0]===S[1]?"Ισοπαλία!":`Νικητής: ${name(S[0]>S[1]?0:1)}!`);el("p",points()+` (από ${Q.length/2} ερωτήσεις ο καθένας)`)}else{
 el("h1",S[0]+" στα "+Q.length);el("p",p>=.8?"Εξαιρετικά, πολύ δυνατές γνώσεις!":p>=.5?"Καλή προσπάθεια!":"Δοκίμασε ξανά, θα πας καλύτερα.")}
-el("button","Παίξε ξανά","",()=>start(last));el("button","Άλλη κατηγορία","",home);board()}
+el("button","Παίξε ξανά","",()=>start(last));el("button","Επιστροφή στην αρχική","cat",home).style.setProperty("--c","var(--ink)");board()}
 if(C.length)home();else el("p","Δεν φορτώθηκαν οι ερωτήσεις. Έλεγξε ότι το questions.js είναι στον ίδιο φάκελο και δεν έχει λάθος στα κόμματα ή στα εισαγωγικά.");
 </script></body></html>
