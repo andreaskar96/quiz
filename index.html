@@ -42,14 +42,14 @@ function home(){A.innerHTML="";el("h1","Πέντε γωνιές");el("p","Διά
 for(let p=0;p<(two?2:1);p++){const f=document.createElement("input");f.value=N[p];f.maxLength=20;f.placeholder=two?`Όνομα παίκτη ${p+1}`:"Το όνομά σου";f.setAttribute("aria-label",f.placeholder);
 f.style.cssText="display:block;width:100%;margin:.5rem 0;padding:.75rem 1rem;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:10px";f.oninput=()=>{N[p]=f.value;save("names",N)};A.append(f)}
 el("h2","Κατηγορία");
-el("button","Όλες μαζί (10 ερωτήσεις)","cat",()=>start(-1)).style.setProperty("--c","var(--ink)");
-C.forEach((c,k)=>el("button",c[0]+" (10 ερωτήσεις)","cat",()=>start(k)).style.setProperty("--c",c[1]));board()}
+el("button","Όλες μαζί ("+(two?"10 ανά παίκτη":"10 ερωτήσεις")+")","cat",()=>start(-1)).style.setProperty("--c","var(--ink)");
+C.forEach((c,k)=>el("button",c[0]+" ("+(two?"10 ανά παίκτη":"10 ερωτήσεις")+")","cat",()=>start(k)).style.setProperty("--c",c[1]));board()}
 let seen=[];try{seen=JSON.parse(localStorage.getItem("seen"))||[]}catch(e){}
 function start(k){last=k;const tag=(c,n)=>{const a=mix(c[2]),out=a.filter(q=>!seen.includes(q[0])).slice(0,n);
 if(out.length<n){seen=seen.filter(t=>!c[2].some(q=>q[0]===t));out.push(...a.filter(q=>!out.includes(q)).slice(0,n-out.length))}
 seen.push(...out.map(q=>q[0]));try{localStorage.setItem("seen",JSON.stringify(seen))}catch(e){}
 return mix(out).map(q=>({q,c}))};
-Q=k<0?mix(C.flatMap(c=>tag(c,2))):tag(C[k],10);i=0;S=[0,0];ask()}
+Q=k<0?mix(C.flatMap(c=>tag(c,two?4:2))):tag(C[k],two?20:10);i=0;S=[0,0];ask()}
 function ask(){A.innerHTML="";const{q,c}=Q[i];
 const r=el("div","","row");r.innerHTML=`<span>${c[0]}</span><b id="s"></b>`;r.querySelector("b").textContent=points();
 const b=el("div","","bar");Q.forEach((_,n)=>{const d=document.createElement("i");if(n<=i)d.style.background=c[1];b.append(d)});
