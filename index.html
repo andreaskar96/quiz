@@ -51,6 +51,7 @@ seen.push(...out.map(q=>q[0]));try{localStorage.setItem("seen",JSON.stringify(se
 return mix(out).map(q=>({q,c}))};
 Q=k<0?mix(C.flatMap(c=>tag(c,two?4:2))):tag(C[k],two?20:10);i=0;S=[0,0];ask()}
 function ask(){A.innerHTML="";const{q,c}=Q[i];
+let sure=false;const x=el("button","✕ Έξοδος","",()=>{if(sure)return home();sure=true;x.textContent="Πάτησε ξανά για έξοδο (ο γύρος χάνεται)"});x.style.cssText="width:auto;margin:0 0 1rem auto;padding:.45rem .8rem";
 const r=el("div","","row");r.innerHTML=`<span>${c[0]}</span><b id="s"></b>`;r.querySelector("b").textContent=points();
 const b=el("div","","bar");Q.forEach((_,n)=>{const d=document.createElement("i");if(n<=i)d.style.background=c[1];b.append(d)});
 if(two)el("p",`Σειρά: ${name(i%2)}`).style.fontWeight=800;
